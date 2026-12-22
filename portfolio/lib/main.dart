@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget {
       builder: (context, themeProvider, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Solomon Ondula Portfolio',
+          title: 'Ondul Software and Data',
           theme: themeProvider.currentTheme,
           home: const SplashScreenWrapper(),
         );

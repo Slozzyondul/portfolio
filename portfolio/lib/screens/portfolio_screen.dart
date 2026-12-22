@@ -1,11 +1,11 @@
-import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide NavigationDrawer;
 import 'package:provider/provider.dart';
 import 'package:portfolio/screens/about_screen.dart';
 import 'package:portfolio/screens/contact_screen.dart';
 import 'package:portfolio/screens/projects_screen.dart';
 import 'package:portfolio/screens/resume_screen.dart';
 import 'package:portfolio/widgets/theme_toggle.dart';
+import 'package:portfolio/widgets/navigation_drawer.dart' as custom_drawer;
 import 'package:portfolio/providers/theme_provider.dart';
 
 class PortfolioScreen extends StatefulWidget {
@@ -18,6 +18,7 @@ class PortfolioScreen extends StatefulWidget {
 class _PortfolioScreenState extends State<PortfolioScreen>
     with TickerProviderStateMixin {
   int _selectedIndex = 0;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
 
@@ -65,6 +66,7 @@ class _PortfolioScreenState extends State<PortfolioScreen>
     setState(() {
       _selectedIndex = index;
     });
+    _scaffoldKey.currentState?.closeDrawer();
     _animationController.reset();
     _animationController.forward();
   }
@@ -76,6 +78,14 @@ class _PortfolioScreenState extends State<PortfolioScreen>
     final themeProvider = Provider.of<ThemeProvider>(context);
 
     return Scaffold(
+      key: _scaffoldKey,
+      appBar: isMobile ? _buildMobileAppBar(theme) : _buildDesktopAppBar(theme),
+      drawer: isMobile
+          ? custom_drawer.NavigationDrawer(
+              selectedIndex: _selectedIndex,
+              onItemSelected: _onTabChanged,
+            )
+          : null,
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -97,255 +107,119 @@ class _PortfolioScreenState extends State<PortfolioScreen>
             stops: const [0.0, 0.3, 0.7, 1.0],
           ),
         ),
-        child: Column(
-          children: [
-            // Modern Navigation Bar
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: isMobile ? 16 : 32,
-                vertical: 16,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.1),
-                border: Border(
-                  bottom: BorderSide(
-                    color: theme.colorScheme.primary.withOpacity(0.2),
-                    width: 1,
-                  ),
-                ),
-              ),
-              child: Row(
-                children: [
-                  if (isMobile)
-                    const SizedBox(
-                        width: 50), // Spacer to balance ThemeToggle width
-                  // Logo/Name
-                  Expanded(
-                    child: isMobile
-                        ? Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      theme.colorScheme.primary,
-                                      theme.colorScheme.secondary,
-                                    ],
-                                  ),
-                                ),
-                                child: const Icon(
-                                  Icons.code,
-                                  color: Colors.white,
-                                  size: 20,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              ShaderMask(
-                                shaderCallback: (bounds) => LinearGradient(
-                                  colors: [
-                                    theme.colorScheme.primary,
-                                    theme.colorScheme.secondary,
-                                  ],
-                                ).createShader(bounds),
-                                child: Text(
-                                  'Solomon Ondula',
-                                  style:
-                                      theme.textTheme.headlineSmall?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          )
-                        : Row(
-                            children: [
-                              Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      theme.colorScheme.primary,
-                                      theme.colorScheme.secondary,
-                                    ],
-                                  ),
-                                ),
-                                child: const Icon(
-                                  Icons.code,
-                                  color: Colors.white,
-                                  size: 20,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              ShaderMask(
-                                shaderCallback: (bounds) => LinearGradient(
-                                  colors: [
-                                    theme.colorScheme.primary,
-                                    theme.colorScheme.secondary,
-                                  ],
-                                ).createShader(bounds),
-                                child: Text(
-                                  'Solomon Ondula',
-                                  style:
-                                      theme.textTheme.headlineSmall?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                  ),
-
-                  // Navigation Tabs
-                  if (!isMobile) ...[
-                    Expanded(
-                      flex: 2,
-                      child: Stack(
-                        children: [
-                          SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: List.generate(
-                                _tabTitles.length,
-                                (index) => _buildDesktopTab(index, theme),
-                              ),
-                            ),
-                          ),
-                          // Gradient fade indicators
-                          Positioned(
-                            left: 0,
-                            top: 0,
-                            bottom: 0,
-                            child: Container(
-                              width: 20,
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment.centerLeft,
-                                  end: Alignment.centerRight,
-                                  colors: [
-                                    Colors.black.withOpacity(0.1),
-                                    Colors.transparent,
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            right: 0,
-                            top: 0,
-                            bottom: 0,
-                            child: Container(
-                              width: 20,
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment.centerRight,
-                                  end: Alignment.centerLeft,
-                                  colors: [
-                                    Colors.black.withOpacity(0.1),
-                                    Colors.transparent,
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-
-                  // Theme Toggle
-                  const SizedBox(width: 16),
-                  const ThemeToggle(),
-                ],
-              ),
-            ),
-
-            // Content Area
-            Expanded(
-              child: FadeTransition(
-                opacity: _fadeAnimation,
-                child: _screens[_selectedIndex],
-              ),
-            ),
-          ],
+        child: SelectionArea(
+          child: FadeTransition(
+            opacity: _fadeAnimation,
+            child: isMobile ? _buildMobileBody() : _buildDesktopBody(),
+          ),
         ),
       ),
-      // Mobile Bottom Navigation
-      bottomNavigationBar: isMobile
-          ? Container(
-              margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.3),
-                    blurRadius: 20,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-                    decoration: BoxDecoration(
-                      color: themeProvider.isDarkMode
-                          ? Colors.black.withOpacity(0.7)
-                          : Colors.white.withOpacity(0.7),
-                      border: Border.all(
-                        color: theme.colorScheme.primary.withOpacity(0.2),
-                        width: 1,
-                      ),
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    child: SafeArea(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          ...List.generate(
-                            _tabTitles.length,
-                            (index) => _buildMobileTab(index, theme),
-                          ),
-                          const ThemeToggle(),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            )
-          : null,
     );
   }
 
-  Widget _buildDesktopTab(int index, ThemeData theme) {
-    final isSelected = _selectedIndex == index;
+  PreferredSizeWidget _buildMobileAppBar(ThemeData theme) {
+    return AppBar(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      leading: IconButton(
+        icon: Icon(
+          Icons.menu,
+          color: theme.colorScheme.onSurface,
+        ),
+        onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+      ),
+      title: ShaderMask(
+        shaderCallback: (bounds) => LinearGradient(
+          colors: [
+            theme.colorScheme.primary,
+            theme.colorScheme.secondary,
+          ],
+        ).createShader(bounds),
+        child: Text(
+          'Solomon Ondula',
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+      ),
+      centerTitle: true,
+      actions: [
+        const ThemeToggle(),
+        const SizedBox(width: 8),
+      ],
+    );
+  }
 
+  PreferredSizeWidget _buildDesktopAppBar(ThemeData theme) {
+    return AppBar(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      titleSpacing: 0,
+      title: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              gradient: LinearGradient(
+                colors: [
+                  theme.colorScheme.primary,
+                  theme.colorScheme.secondary,
+                ],
+              ),
+            ),
+            child: const Icon(
+              Icons.code,
+              color: Colors.white,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 12),
+          ShaderMask(
+            shaderCallback: (bounds) => LinearGradient(
+              colors: [
+                theme.colorScheme.primary,
+                theme.colorScheme.secondary,
+              ],
+            ).createShader(bounds),
+            child: Text(
+              'Solomon Ondula',
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(width: 48),
+          ...List.generate(
+            _tabTitles.length,
+            (index) => _buildDesktopNavLink(index, theme),
+          ),
+          const Spacer(),
+          const ThemeToggle(),
+          const SizedBox(width: 16),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDesktopNavLink(int index, ThemeData theme) {
+    final isSelected = _selectedIndex == index;
     return GestureDetector(
       onTap: () => _onTabChanged(index),
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 8),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        margin: const EdgeInsets.symmetric(horizontal: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           color: isSelected
-              ? theme.colorScheme.primary.withOpacity(0.2)
+              ? theme.colorScheme.primary.withOpacity(0.15)
               : Colors.transparent,
           border: isSelected
               ? Border.all(
-                  color: theme.colorScheme.primary.withOpacity(0.5),
+                  color: theme.colorScheme.primary.withOpacity(0.4),
                   width: 1,
                 )
               : null,
@@ -372,54 +246,15 @@ class _PortfolioScreenState extends State<PortfolioScreen>
     );
   }
 
-  Widget _buildMobileTab(int index, ThemeData theme) {
-    final isSelected = _selectedIndex == index;
-    final color = isSelected
-        ? theme.colorScheme.primary
-        : theme.textTheme.bodySmall?.color?.withOpacity(0.6) ?? Colors.grey;
+  Widget _buildMobileBody() {
+    return _screens[_selectedIndex];
+  }
 
-    return GestureDetector(
-      onTap: () => _onTabChanged(index),
-      behavior: HitTestBehavior.opaque,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          color: isSelected
-              ? theme.colorScheme.primary.withOpacity(0.15)
-              : Colors.transparent,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              _tabIcons[index],
-              color: color,
-              size: 22,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              _tabTitles[index],
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: color,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                fontSize: 10,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            if (isSelected)
-              Container(
-                margin: const EdgeInsets.only(top: 4),
-                height: 4,
-                width: 4,
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.primary,
-                  shape: BoxShape.circle,
-                ),
-              ),
-          ],
-        ),
+  Widget _buildDesktopBody() {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1200),
+        child: _screens[_selectedIndex],
       ),
     );
   }
