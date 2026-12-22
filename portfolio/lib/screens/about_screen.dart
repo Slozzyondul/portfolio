@@ -322,7 +322,7 @@ class _AboutScreenState extends State<AboutScreen>
               ),
               child: ClipOval(
                 child: Image.asset(
-                  'assets/images/logo.JPG',
+                  'assets/images/solo.png',
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
