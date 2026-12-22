@@ -229,14 +229,14 @@ class _PortfolioScreenState extends State<PortfolioScreen>
           children: [
             Icon(
               _tabIcons[index],
-              color: isSelected ? theme.colorScheme.primary : Colors.white70,
+              color: isSelected ? theme.colorScheme.primary : theme.colorScheme.onSurface.withOpacity(0.6),
               size: 18,
             ),
             const SizedBox(width: 8),
             Text(
               _tabTitles[index],
               style: theme.textTheme.titleMedium?.copyWith(
-                color: isSelected ? theme.colorScheme.primary : Colors.white70,
+                color: isSelected ? theme.colorScheme.primary : theme.colorScheme.onSurface.withOpacity(0.6),
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
               ),
             ),

@@ -72,8 +72,9 @@ class _ResumeScreenState extends State<ResumeScreen>
 
     final verticalPadding = screenHeight < 600 ? 16.0 : 24.0;
 
-    return Scaffold(
-      body: Container(
+    return SelectionArea(
+      child: Scaffold(
+        body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -117,7 +118,7 @@ class _ResumeScreenState extends State<ResumeScreen>
           ),
         ),
       ),
-    );
+    ));
   }
 
   Widget _buildMobileLayout(ThemeData theme) {

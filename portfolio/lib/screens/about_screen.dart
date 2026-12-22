@@ -58,45 +58,56 @@ class _AboutScreenState extends State<AboutScreen>
 
   @override
   Widget build(BuildContext context) {
-    final bool isMobile = MediaQuery.of(context).size.width < 768;
     final theme = Theme.of(context);
     final themeProvider = Provider.of<ThemeProvider>(context);
+    final screenWidth = MediaQuery.of(context).size.width;
 
-    return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: themeProvider.isDarkMode
-                ? [
-                    const Color(0xFF0A0A0A),
-                    const Color(0xFF1E1B4B),
-                    const Color(0xFF312E81),
-                    const Color(0xFF0A0A0A),
-                  ]
-                : [
-                    const Color(0xFFFAFAFA),
-                    const Color(0xFFE5E7EB),
-                    const Color(0xFFD1D5DB),
-                    const Color(0xFFFAFAFA),
-                  ],
-            stops: const [0.0, 0.3, 0.7, 1.0],
+    return SelectionArea(
+      child: Scaffold(
+        body: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: themeProvider.isDarkMode
+                  ? [
+                      const Color(0xFF0A0A0A),
+                      const Color(0xFF1E1B4B),
+                      const Color(0xFF312E81),
+                      const Color(0xFF0A0A0A),
+                    ]
+                  : [
+                      const Color(0xFFFAFAFA),
+                      const Color(0xFFE5E7EB),
+                      const Color(0xFFD1D5DB),
+                      const Color(0xFFFAFAFA),
+                    ],
+              stops: const [0.0, 0.3, 0.7, 1.0],
+            ),
           ),
-        ),
-        child: FadeTransition(
-          opacity: _fadeAnimation,
-          child: SlideTransition(
-            position: _slideAnimation,
-            child: isMobile
-                ? SingleChildScrollView(
-                    padding: const EdgeInsets.all(24.0),
-                    child: _buildMobileLayout(theme),
-                  )
-                : Padding(
-                    padding: const EdgeInsets.all(24.0),
-                    child: _buildDesktopLayout(theme),
+          child: FadeTransition(
+            opacity: _fadeAnimation,
+            child: SlideTransition(
+              position: _slideAnimation,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: screenWidth > 1400 ? 1400 : double.infinity,
                   ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: screenWidth < 768 ? 16 : 40,
+                      vertical: 24,
+                    ),
+                    child: screenWidth < 768
+                        ? SingleChildScrollView(
+                            child: _buildMobileLayout(theme),
+                          )
+                        : _buildDesktopLayout(theme),
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -126,7 +137,7 @@ class _AboutScreenState extends State<AboutScreen>
           flex: 1,
           child: _buildProfileSection(theme),
         ),
-        const SizedBox(width: 32),
+        const SizedBox(width: 48),
 
         // Main Content
         Expanded(
@@ -142,7 +153,7 @@ class _AboutScreenState extends State<AboutScreen>
   Widget _buildProfileSection(ThemeData theme) {
     final themeProvider = Provider.of<ThemeProvider>(context);
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -157,7 +168,7 @@ class _AboutScreenState extends State<AboutScreen>
                   theme.colorScheme.surface.withOpacity(0.9),
                 ],
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(
           color: theme.colorScheme.primary.withOpacity(0.3),
           width: 1.5,
@@ -165,11 +176,11 @@ class _AboutScreenState extends State<AboutScreen>
         boxShadow: [
           BoxShadow(
             color: themeProvider.isDarkMode
-                ? Colors.black.withOpacity(0.3)
+                ? Colors.black.withOpacity(0.4)
                 : Colors.black.withOpacity(0.1),
-            blurRadius: 25,
-            offset: const Offset(0, 15),
-            spreadRadius: 2,
+            blurRadius: 30,
+            offset: const Offset(0, 20),
+            spreadRadius: 4,
           ),
         ],
       ),
@@ -178,25 +189,25 @@ class _AboutScreenState extends State<AboutScreen>
           children: [
             // Profile Image
             Container(
-              width: 120,
-              height: 120,
+              width: 140,
+              height: 140,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: theme.colorScheme.primary.withOpacity(0.3),
-                  width: 3,
+                  color: theme.colorScheme.primary.withOpacity(0.4),
+                  width: 4,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: theme.colorScheme.primary.withOpacity(0.3),
-                    blurRadius: 20,
-                    spreadRadius: 5,
+                    color: theme.colorScheme.primary.withOpacity(0.4),
+                    blurRadius: 24,
+                    spreadRadius: 6,
                   ),
                 ],
               ),
               child: ClipOval(
                 child: Image.asset(
-                  'assets/images/logo.JPG',
+                  'assets/images/solo.png',
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
@@ -221,18 +232,21 @@ class _AboutScreenState extends State<AboutScreen>
               'Solomon Ondula Omusinde',
               style: theme.textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.bold,
+                fontSize: 24,
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             Text(
               'Software Architect',
               style: theme.textTheme.titleLarge?.copyWith(
                 color: theme.colorScheme.secondary,
-                letterSpacing: 1.5,
+                letterSpacing: 2,
+                fontSize: 18,
               ),
+              textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 28),
 
             // Contact Information
             ContactInfo(
@@ -240,18 +254,18 @@ class _AboutScreenState extends State<AboutScreen>
               text: 'solomonondula@gmail.com',
               onTap: () => _launchEmail('solomonondula@gmail.com'),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             ContactInfo(
               icon: Icons.phone,
               text: '+254 792352745',
               onTap: () => _launchPhone('+254792352745'),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             ContactInfo(
               icon: Icons.location_on,
               text: 'Nairobi, Kenya',
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
             ContactInfo(
               icon: Icons.link,
               text: "LinkedIn Profile",
@@ -347,6 +361,7 @@ class _AboutScreenState extends State<AboutScreen>
               'Solomon Ondula Omusinde',
               style: theme.textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.bold,
+                fontSize: 22,
               ),
               textAlign: TextAlign.center,
             ),
@@ -356,6 +371,7 @@ class _AboutScreenState extends State<AboutScreen>
               style: theme.textTheme.titleLarge?.copyWith(
                 color: theme.colorScheme.secondary,
                 letterSpacing: 1.5,
+                fontSize: 16,
               ),
               textAlign: TextAlign.center,
             ),
@@ -367,13 +383,13 @@ class _AboutScreenState extends State<AboutScreen>
               text: 'solomonondula@gmail.com',
               onTap: () => _launchEmail('solomonondula@gmail.com'),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             ContactInfo(
               icon: Icons.phone,
               text: '+254 792352745',
               onTap: () => _launchPhone('+254792352745'),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             ContactInfo(
               icon: Icons.location_on,
               text: 'Nairobi, Kenya',
@@ -401,11 +417,12 @@ class _AboutScreenState extends State<AboutScreen>
           'About Me',
           style: theme.textTheme.displaySmall?.copyWith(
             fontWeight: FontWeight.bold,
+            fontSize: 28,
           ),
         ),
         const SizedBox(height: 16),
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -438,23 +455,24 @@ class _AboutScreenState extends State<AboutScreen>
           child: Text(
             'Strategic Software Architect dedicated to engineering robust, scalable, and high-performance cross-platform solutions. I specialize in system design, defining technical architecture, and leading the development of complex mobile and web ecosystems using state-of-the-art technologies and industry-standard patterns.',
             style: theme.textTheme.bodyLarge?.copyWith(
-              height: 1.6,
+              height: 1.7,
+              fontSize: 17,
             ),
           ),
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 40),
 
         // Services Section
         Text(
           "What I'm Doing",
           style: theme.textTheme.displaySmall?.copyWith(
-            fontWeight: FontWeight.bold,
+            fontSize: 28,
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         Wrap(
-          spacing: 16,
-          runSpacing: 16,
+          spacing: 20,
+          runSpacing: 20,
           children: [
             ServiceCard(
               title: 'Mobile Architecture',

@@ -113,40 +113,49 @@ class _ContactScreenState extends State<ContactScreen>
 
     final themeProvider = Provider.of<ThemeProvider>(context);
 
-    return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: themeProvider.isDarkMode
-                ? [
-                    const Color(0xFF0A0A0A),
-                    const Color(0xFF1E1B4B),
-                    const Color(0xFF312E81),
-                    const Color(0xFF0A0A0A),
-                  ]
-                : [
-                    const Color(0xFFFAFAFA),
-                    const Color(0xFFE5E7EB),
-                    const Color(0xFFD1D5DB),
-                    const Color(0xFFFAFAFA),
-                  ],
-            stops: const [0.0, 0.3, 0.7, 1.0],
+    return SelectionArea(
+      child: Scaffold(
+        body: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: themeProvider.isDarkMode
+                  ? [
+                      const Color(0xFF0A0A0A),
+                      const Color(0xFF1E1B4B),
+                      const Color(0xFF312E81),
+                      const Color(0xFF0A0A0A),
+                    ]
+                  : [
+                      const Color(0xFFFAFAFA),
+                      const Color(0xFFE5E7EB),
+                      const Color(0xFFD1D5DB),
+                      const Color(0xFFFAFAFA),
+                    ],
+              stops: const [0.0, 0.3, 0.7, 1.0],
+            ),
           ),
-        ),
-        child: FadeTransition(
-          opacity: _fadeAnimation,
-          child: SlideTransition(
-            position: _slideAnimation,
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: horizontalPadding,
-                vertical: verticalPadding,
+          child: FadeTransition(
+            opacity: _fadeAnimation,
+            child: SlideTransition(
+              position: _slideAnimation,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: screenWidth > 1400 ? 1400 : double.infinity,
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: horizontalPadding,
+                      vertical: verticalPadding,
+                    ),
+                    child: isMobile
+                        ? _buildMobileLayout(theme, isSmallPhone, isVerySmallPhone)
+                        : _buildDesktopLayout(theme),
+                  ),
+                ),
               ),
-              child: isMobile
-                  ? _buildMobileLayout(theme, isSmallPhone, isVerySmallPhone)
-                  : _buildDesktopLayout(theme),
             ),
           ),
         ),
