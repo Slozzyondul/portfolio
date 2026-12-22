@@ -20,23 +20,24 @@ class _ProjectsScreenState extends State<ProjectsScreen>
 
   final List<Map<String, dynamic>> projects = [
     {
-      'title': 'Personal Portfolio Website',
-      'description':
-          'A personal portfolio website built with Flask, showcasing my projects, skills, and professional experience. Features a clean, responsive design with dynamic content rendering.',
-      'url': 'https://slozzyondul.pythonanywhere.com/',
-      'image': 'assets/images/python.jpeg',
-      'tech': ['Python', 'Flask', 'HTML', 'CSS', 'JavaScript'],
-      'category': 'Personal Website',
-    },
-    {
       'title': 'SokoStyle',
       'description':
           'A modern e-commerce application built with Flutter and Supabase, featuring product browsing, shopping cart, and secure checkout for fashion items.',
       'url': 'https://sokostyle.netlify.app/',
-      'image': 'assets/images/flutter_development.jpeg',
-      'tech': ['Flutter', 'Supabase', 'Dart'],
+      'image': 'assets/images/soko.png',
+      'tech': ['Flutter', 'Supabase'],
       'category': 'E-commerce Application',
     },
+    {
+      'title': 'Rodge & Friends',
+      'description':
+          'Rodge (also known as Rogiero) is a rescue Rafeiro do Alentejo cross, and the most laid-back dog I know. Renowned for their calm and placid nature, basically nothing fazes him.',
+      'url': 'https://slozzyondul.pythonanywhere.com/',
+      'image': 'assets/images/rodge.webp',
+      'tech': ['Python', 'HTML', 'CSS', 'JavaScript'],
+      'category': 'Personal Website',
+    },
+    
     {
       'title': 'Maisha Yangu Organization',
       'description':
